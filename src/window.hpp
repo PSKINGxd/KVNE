@@ -5,6 +5,7 @@
 #include <string>
 
 #include "helper.hpp"
+#include "lib/initializer.hpp"
 
 namespace KVNE{
     class Window{
@@ -21,26 +22,33 @@ namespace KVNE{
 }
 
 namespace KVNE{
-    static bool Init(){
-        if(SDL_Init(SDL_INIT_VIDEO) != 0){
-            KVNE::msgBoxA("SDL Init Failed");
-            return false;
-        }
+    class Start : private KVNEinit{
+        static bool Init(){
+            if(!KVNEinit::Initializer()){
+                KVNE::msgBoxA("Initialization Process Failed");
+                return KVNEinit::Initializer();
+            }
 
-        window = SDL_CreateWindow(KVNE::Window::name.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, KVNE::Window::width, KVNE::Window::height, SDL_WINDOW_SHOWN);
-        if(!window){
-            KVNE::errorCleanup("Window Creation Failed");
-            return false;
-        }
+            if(SDL_Init(SDL_INIT_VIDEO) != 0){
+                KVNE::msgBoxA("SDL Init Failed");
+                return false;
+            }
 
-        renderer = SDL_CreateRenderer(window, -1, (KVNE::System::GPU ? SDL_RENDERER_ACCELERATED : SDL_RENDERER_SOFTWARE) | (KVNE::System::Vsync ? SDL_RENDERER_PRESENTVSYNC : 0));
-        if(!renderer){
-            KVNE::errorCleanup("Renderer Failed", window);
-            return false;
-        }
+            window = SDL_CreateWindow(KVNE::Window::name.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, KVNE::Window::width, KVNE::Window::height, SDL_WINDOW_SHOWN);
+            if(!window){
+                KVNE::errorCleanup("Window Creation Failed");
+                return false;
+            }
 
-        return true;
-    }
+            renderer = SDL_CreateRenderer(window, -1, (KVNE::System::GPU ? SDL_RENDERER_ACCELERATED : SDL_RENDERER_SOFTWARE) | (KVNE::System::Vsync ? SDL_RENDERER_PRESENTVSYNC : 0));
+            if(!renderer){
+                KVNE::errorCleanup("Renderer Failed", window);
+                return false;
+            }
+
+            return true;
+        }
+    };
 
     static void cleanup(){
         SDL_DestroyRenderer(renderer);
