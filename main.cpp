@@ -1,12 +1,12 @@
 #include "Reorite.h"
 
 int main(){
-    Reorite::Window::name = "KVN Engine";
+    Reorite::Window::name = "Reorite Engine";
     Reorite::Window::width = 800;
     Reorite::Window::height = 600;
     Reorite::System::GPU = true;
     Reorite::System::Vsync = true;
-    Reorite::Start::Init();
+    Reorite::Start::Init(false, true);
 
     Reorite::MainRectColor::colorR = 255;
     Reorite::MainRectColor::colorG = 100;
@@ -31,4 +31,6 @@ int main(){
     }
 
     Reorite::cleanup();
+
+    return 0;
 }

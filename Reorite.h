@@ -1,14 +1,20 @@
 #pragma once
-#include <iostream>
 
-// Source Files
-#include "src/window.hpp"
-#include "src/helper.hpp"
+#ifndef SDL_MAIN_HANDLED
+#define SDL_MAIN_HANDLED
+#endif
+
+#include <SDL2/SDL.h>
+#include <iostream>
 
 // Library Files
 #include "lib/drawing.hpp"
 #include "lib/initializer.hpp"
 #include "lib/saveload.hpp"
+
+// Source Files
+#include "src/window.hpp"
+#include "src/helper.hpp"
 
 namespace Reorite{
     class About{

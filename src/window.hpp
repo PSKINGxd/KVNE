@@ -6,20 +6,7 @@
 
 #include "helper.hpp"
 #include "lib/initializer.hpp"
-
-namespace Reorite{
-    class Window{
-    public:
-        inline static std::string name = "Reorite Engine";
-        inline static int width = 800;
-        inline static int height = 600;
-    };
-    class System{
-    public:
-        inline static bool Vsync = true;
-        inline static bool GPU = false;
-    };
-}
+#include "lib/saveload.hpp"
 
 namespace Reorite{
     class Start : private ReoriteInit{
@@ -29,9 +16,6 @@ namespace Reorite{
                 Reorite::msgBoxA("Initialization Process Failed");
                 return ReoriteInit::Initializer();
             }
-
-            if(saveConfig) ReoriteSystem::Save();
-            if(loadConfig) ReoriteSystem::Load();
 
             if(SDL_Init(SDL_INIT_VIDEO) != 0){
                 Reorite::msgBoxA("SDL Init Failed");
@@ -49,6 +33,9 @@ namespace Reorite{
                 Reorite::errorCleanup("Renderer Failed", window);
                 return false;
             }
+
+            if(saveConfig) ReoriteSystem::Save();
+            if(loadConfig) ReoriteSystem::Load();
 
             return true;
         }

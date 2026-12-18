@@ -40,4 +40,16 @@ namespace Reorite{
         inline static int colorB = 0;
         inline static int Alpha  = 255;
     };
+
+    class Window{
+    public:
+        inline static std::string name = "Reorite Engine";
+        inline static int width = 800;
+        inline static int height = 600;
+    };
+    class System{
+    public:
+        inline static bool Vsync = true;
+        inline static bool GPU = false;
+    };
 }
