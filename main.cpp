@@ -11,6 +11,9 @@ int main(){
     while(KVNE::Running()){
         KVNE::Update();
 
+        KVNE::Draw::Rectangle(0, 0, 40, 60);
+        KVNE::Draw::RectangleBound(100, 200, 50, 50);
+
         KVNE::Render();
     }
 
