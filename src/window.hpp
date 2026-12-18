@@ -9,7 +9,7 @@
 namespace KVNE{
     class Window{
     public:
-        inline static std::string name = "KiiZExd VN Engine";
+        inline static std::string name = "KiiZExd Visual Novel Engine";
         inline static int width = 800;
         inline static int height = 600;
     };
