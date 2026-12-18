@@ -11,6 +11,8 @@ std::string Sname = "KVNE"; // String Name
 inline static SDL_Window* window = nullptr;
 inline static SDL_Renderer* renderer = nullptr;
 
+inline static bool initialization = false;
+
 namespace KVNE{
     static void msgBoxA(LPCSTR msg = "ERROR", UINT type = MB_ICONERROR){
         MessageBoxA(NULL, msg, Lname, type);
