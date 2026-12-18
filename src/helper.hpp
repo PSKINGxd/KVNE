@@ -8,6 +8,9 @@ const char* Cname = "KVNE"; // Char Name
 LPCSTR Lname = "KVNE";      // LPCSTR Name
 std::string Sname = "KVNE"; // String Name
 
+inline static SDL_Window* window = nullptr;
+inline static SDL_Renderer* renderer = nullptr;
+
 namespace KVNE{
     static void msgBoxA(LPCSTR msg = "ERROR", UINT type = MB_ICONERROR){
         MessageBoxA(NULL, msg, Lname, type);
@@ -19,4 +22,12 @@ namespace KVNE{
         if(window) SDL_DestroyWindow(window);
         if(termination) SDL_Quit();
     }
+
+    class Color{
+    public:
+        inline static int colorR = 0;
+        inline static int colorG = 0;
+        inline static int colorB = 0;
+        inline static int Alpha  = 0;
+    };
 }

@@ -1,3 +1,5 @@
+#pragma once
+
 #define SDL_MAIN_HANDLED
 #include <SDL2/SDL.h>
 #include <string>
@@ -19,8 +21,6 @@ namespace KVNE{
 }
 
 namespace KVNE{
-    inline static SDL_Window* window = nullptr;
-    inline static SDL_Renderer* renderer = nullptr;
     static void Init(){
         if(SDL_Init(SDL_INIT_VIDEO) != 0){
             KVNE::msgBoxA("SDL Init Failed");
@@ -53,5 +53,13 @@ namespace KVNE{
         }
 
         return true;
+    }
+
+    static void Update(){
+        SDL_SetRenderDrawColor(renderer, KVNE::Color::colorR, KVNE::Color::colorG, KVNE::Color::colorB, KVNE::Color::Alpha);
+        SDL_RenderClear(renderer);
+    }
+    static void Render(){
+        SDL_RenderPresent(renderer);
     }
 }
