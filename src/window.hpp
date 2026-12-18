@@ -23,6 +23,7 @@ namespace KVNE{
 
 namespace KVNE{
     class Start : private KVNEinit{
+    public:
         static bool Init(){
             if(!KVNEinit::Initializer()){
                 KVNE::msgBoxA("Initialization Process Failed");

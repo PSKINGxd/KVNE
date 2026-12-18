@@ -77,7 +77,7 @@ int main(){
     KVNE::System::Vsync = true;
     KVNE::System::GPU = true;
 
-    if(!KVNE::Init()){
+    if(!KVNE::Start::Init()){
         return -1;
     }
 
@@ -105,7 +105,7 @@ Recommended order:
 
 1. Configure window settings.
 2. Configure system settings.
-3. Call `KVNE::Init()`.
+3. Call `KVNE::Start::Init()`.
 4. Start the application loop.
 5. Call `KVNE::cleanup()` after the loop.
 
@@ -127,7 +127,7 @@ KVNE::Window::width = 1280;
 KVNE::Window::height = 720;
 ```
 
-Configure these before `KVNE::Init()`.
+Configure these before `KVNE::Start::Init()`.
 
 ## 7. System Configuration
 
@@ -383,7 +383,7 @@ int main(){
     KVNE::Window::width = 800;
     KVNE::Window::height = 600;
 
-    if(!KVNE::Init()){
+    if(!KVNE::Start::Init()){
         return -1;
     }
 

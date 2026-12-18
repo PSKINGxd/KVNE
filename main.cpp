@@ -6,7 +6,7 @@ int main(){
     KVNE::Window::height = 600;
     KVNE::System::GPU = true;
     KVNE::System::Vsync = true;
-    KVNE::Init();
+    KVNE::Start::Init();
 
     KVNE::MainRectColor::colorR = 255;
     KVNE::MainRectColor::colorG = 100;
