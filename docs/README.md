@@ -264,7 +264,6 @@ Refer to the repository's `LICENSE` file and SDL2's license notice for the compl
 KVNE is still under development.
 
 - Current helper code uses Windows API.
-- Initialization currently does not return a success/failure value.
 - Drawing currently supports filled rectangles and rectangle outlines.
 - Changing window and renderer configuration after initialization does not automatically apply those changes.
 - Additional visual-novel features are planned but are not yet documented as implemented.
