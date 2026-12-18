@@ -77,7 +77,9 @@ int main(){
     KVNE::System::Vsync = true;
     KVNE::System::GPU = true;
 
-    KVNE::Init();
+    if(!KVNE::Init()){
+        return -1;
+    }
 
     while(KVNE::Running()){
         KVNE::Update();
@@ -143,7 +145,7 @@ KVNE::System::Vsync = true;
 KVNE::System::GPU = true;
 ```
 
-These values are used during renderer creation.
+These values are used during renderer creation. Hardware acceleration availability depends on the system and SDL2 backend.
 
 ## 8. Background Color
 
@@ -169,39 +171,17 @@ KVNE::Color::Alpha = 255;
 
 ## 9. Drawing API
 
-Drawing functions are available through `KVNE::Draw`.
-
-### Filled Rectangle
+KVNE provides basic 2D drawing functions through:
 
 ```cpp
-KVNE::Draw::Rectangle(x, y, width, height);
+KVNE::Draw
 ```
 
-Draws a filled rectangle.
+All drawing functions should be called between `KVNE::Update()` and `KVNE::Render()`.
 
-Example:
+### 9.1 Drawing Color
 
-```cpp
-KVNE::Draw::Rectangle(100, 100, 200, 120);
-```
-
-### Rectangle Outline
-
-```cpp
-KVNE::Draw::RectangleBound(x, y, width, height);
-```
-
-Draws only the rectangle boundary.
-
-Example:
-
-```cpp
-KVNE::Draw::RectangleBound(350, 100, 200, 120);
-```
-
-### Rectangle Color
-
-Both rectangle functions currently use `KVNE::MainRectColor`.
+The current drawing functions use `KVNE::MainRectColor` as their shared drawing color.
 
 | Variable | Default |
 |---|---:|
@@ -213,15 +193,162 @@ Both rectangle functions currently use `KVNE::MainRectColor`.
 Example:
 
 ```cpp
-KVNE::MainRectColor::colorR = 220;
-KVNE::MainRectColor::colorG = 70;
-KVNE::MainRectColor::colorB = 70;
+KVNE::MainRectColor::colorR = 255;
+KVNE::MainRectColor::colorG = 100;
+KVNE::MainRectColor::colorB = 50;
 KVNE::MainRectColor::Alpha = 255;
 ```
 
-Set the color before drawing the rectangles that should use it.
+Color channels are clamped to the range 0–255 when applied.
+
+**Note:** All current drawing primitives share this color. Individual per-object colors are not implemented yet.
+
+### 9.2 Point
+
+Draws a single pixel at the specified coordinates.
+
+Syntax:
+
+```cpp
+KVNE::Draw::Point(x, y);
+```
+
+Example:
+
+```cpp
+KVNE::Draw::Point(100, 100);
+```
+
+### 9.3 Line
+
+Draws a line between two points.
+
+Syntax:
+
+```cpp
+KVNE::Draw::Line(x1, y1, x2, y2);
+```
+
+Example:
+
+```cpp
+KVNE::Draw::Line(100, 100, 300, 200);
+```
+
+### 9.4 Horizontal Line
+
+Draws a horizontal line.
+
+Syntax:
+
+```cpp
+KVNE::Draw::HorizontalLine(x, y, width);
+```
+
+Example:
+
+```cpp
+KVNE::Draw::HorizontalLine(100, 200, 300);
+```
+
+### 9.5 Vertical Line
+
+Draws a vertical line.
+
+Syntax:
+
+```cpp
+KVNE::Draw::VerticalLine(x, y, height);
+```
+
+Example:
+
+```cpp
+KVNE::Draw::VerticalLine(200, 100, 300);
+```
+
+### 9.6 Filled Rectangle
+
+Draws a filled rectangle.
+
+Syntax:
+
+```cpp
+KVNE::Draw::Rectangle(x, y, width, height);
+```
+
+Example:
+
+```cpp
+KVNE::Draw::Rectangle(100, 100, 200, 120);
+```
+
+### 9.7 Rectangle Outline
+
+Draws only the boundary of a rectangle.
+
+Syntax:
+
+```cpp
+KVNE::Draw::RectangleBound(x, y, width, height);
+```
+
+Example:
+
+```cpp
+KVNE::Draw::RectangleBound(350, 100, 200, 120);
+```
+
+### 9.8 Circle
+
+Draws the outline of a circle using its center coordinates and radius.
+
+Syntax:
+
+```cpp
+KVNE::Draw::Circle(x, y, radius);
+```
+
+Example:
+
+```cpp
+KVNE::Draw::Circle(400, 300, 60);
+```
+
+### 9.9 Filled Circle
+
+Draws a filled circle.
+
+Syntax:
+
+```cpp
+KVNE::Draw::FilledCircle(x, y, radius);
+```
+
+Example:
+
+```cpp
+KVNE::Draw::FilledCircle(550, 300, 60);
+```
+
+### 9.10 Drawing API Reference
+
+| Function | Description |
+|---|---|
+| `Point(x, y)` | Draws one pixel |
+| `Line(x1, y1, x2, y2)` | Draws a line |
+| `HorizontalLine(x, y, width)` | Draws a horizontal line |
+| `VerticalLine(x, y, height)` | Draws a vertical line |
+| `Rectangle(x, y, w, h)` | Draws a filled rectangle |
+| `RectangleBound(x, y, w, h)` | Draws a rectangle outline |
+| `Circle(x, y, radius)` | Draws a circle outline |
+| `FilledCircle(x, y, radius)` | Draws a filled circle |
+
+**Coordinate System:** The origin `(0, 0)` is at the top-left corner of the window. X increases towards the right, and Y increases downwards.
 
 ## 10. Application Loop
+
+KVNE provides the following application functions:
 
 | Function | Description |
 |---|---|
@@ -237,13 +364,55 @@ Recommended frame structure:
 while(KVNE::Running()){
     KVNE::Update();
 
-    // Drawing commands
+    // Drawing commands go here
 
     KVNE::Render();
 }
 ```
 
 Call `KVNE::cleanup()` after the loop.
+
+### Complete Drawing Example
+
+```cpp
+#include "KVNE_renderer.h"
+
+int main(){
+
+    KVNE::Window::name = "KVNE Drawing Test";
+    KVNE::Window::width = 800;
+    KVNE::Window::height = 600;
+
+    if(!KVNE::Init()){
+        return -1;
+    }
+
+    // Drawing Color
+    KVNE::MainRectColor::colorR = 255;
+    KVNE::MainRectColor::colorG = 100;
+    KVNE::MainRectColor::colorB = 50;
+
+    while(KVNE::Running()){
+        KVNE::Update();
+
+        KVNE::Draw::Point(50, 50);
+        KVNE::Draw::Line(100, 100, 300, 200);
+
+        KVNE::Draw::HorizontalLine(100, 250, 200);
+        KVNE::Draw::VerticalLine(350, 100, 150);
+
+        KVNE::Draw::Rectangle(10, 100, 40, 60);
+        KVNE::Draw::RectangleBound(100, 200, 50, 50);
+
+        KVNE::Draw::Circle(450, 200, 50);
+        KVNE::Draw::FilledCircle(600, 200, 50);
+
+        KVNE::Render();
+    }
+
+    KVNE::cleanup();
+}
+```
 
 ## 11. About and License
 
@@ -264,6 +433,13 @@ Refer to the repository's `LICENSE` file and SDL2's license notice for the compl
 KVNE is still under development.
 
 - Current helper code uses Windows API.
-- Drawing currently supports filled rectangles and rectangle outlines.
+- Drawing functions currently share one global drawing color.
+- Individual object colors are not implemented yet.
+- Drawing currently provides basic 2D primitives.
 - Changing window and renderer configuration after initialization does not automatically apply those changes.
 - Additional visual-novel features are planned but are not yet documented as implemented.
+
+---
+
+**KiiZExd Visual Novel Engine (KVNE)**  
+*Developed by PSKiNGxd*
