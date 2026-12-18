@@ -13,7 +13,7 @@ inline static SDL_Renderer* renderer = nullptr;
 
 inline static bool initialization = false;
 
-namespace KVNE{
+namespace Reorite{
     static void msgBoxA(LPCSTR msg = "ERROR", UINT type = MB_ICONERROR){
         MessageBoxA(NULL, msg, Lname, type);
     }

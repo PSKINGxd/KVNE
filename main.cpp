@@ -1,34 +1,34 @@
-#include "KVNE_renderer.h"
+#include "Reorite.h"
 
 int main(){
-    KVNE::Window::name = "KVN Engine";
-    KVNE::Window::width = 800;
-    KVNE::Window::height = 600;
-    KVNE::System::GPU = true;
-    KVNE::System::Vsync = true;
-    KVNE::Start::Init();
+    Reorite::Window::name = "KVN Engine";
+    Reorite::Window::width = 800;
+    Reorite::Window::height = 600;
+    Reorite::System::GPU = true;
+    Reorite::System::Vsync = true;
+    Reorite::Start::Init();
 
-    KVNE::MainRectColor::colorR = 255;
-    KVNE::MainRectColor::colorG = 100;
-    KVNE::MainRectColor::colorB = 50;
+    Reorite::MainRectColor::colorR = 255;
+    Reorite::MainRectColor::colorG = 100;
+    Reorite::MainRectColor::colorB = 50;
 
-    while(KVNE::Running()){
-        KVNE::Update();
+    while(Reorite::Running()){
+        Reorite::Update();
 
-        KVNE::Draw::Point(50, 50);
-        KVNE::Draw::Line(100, 100, 300, 200);
+        Reorite::Draw::Point(50, 50);
+        Reorite::Draw::Line(100, 100, 300, 200);
 
-        KVNE::Draw::HorizontalLine(100, 250, 200);
-        KVNE::Draw::VerticalLine(350, 100, 150);
+        Reorite::Draw::HorizontalLine(100, 250, 200);
+        Reorite::Draw::VerticalLine(350, 100, 150);
 
-        KVNE::Draw::Rectangle(10, 100, 40, 60);
-        KVNE::Draw::RectangleBound(100, 200, 50, 50);
+        Reorite::Draw::Rectangle(10, 100, 40, 60);
+        Reorite::Draw::RectangleBound(100, 200, 50, 50);
 
-        KVNE::Draw::Circle(450, 200, 50);
-        KVNE::Draw::FilledCircle(600, 200, 50);
+        Reorite::Draw::Circle(450, 200, 50);
+        Reorite::Draw::FilledCircle(600, 200, 50);
 
-        KVNE::Render();
+        Reorite::Render();
     }
 
-    KVNE::cleanup();
+    Reorite::cleanup();
 }

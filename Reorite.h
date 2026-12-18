@@ -10,16 +10,16 @@
 #include "lib/initializer.hpp"
 #include "lib/saveload.hpp"
 
-namespace KVNE{
+namespace Reorite{
     class About{
     public:
         static void Engine(){ // About Engine
-            std::cout << "=== KVNE(KiiZExd Visual Novel Engine) ===" << std::endl;
+            std::cout << "========= Reorite Engine =========" << std::endl;
             std::cout << "- Code First Visual Novel Engine inspired" << std::endl;
             std::cout << "  from Ren'Py but written in C++ & SDL2" << std::endl;
             std::cout << "- Open Source with MIT Licensed" << std::endl;
             std::cout << "- Engine is using Other Libraries," << std::endl;
-            std::cout << "  See them with 'KVNE::About::LibrariesUsed()'" << std::endl;
+            std::cout << "  See them with 'Reorite::About::LibrariesUsed()'" << std::endl;
         }
         static void License(){ // License that Engine is using
             std::cout << "MIT License"                                                                      << std::endl;
@@ -46,7 +46,7 @@ namespace KVNE{
         }
 
         static void LibrariesUsed(){ // Show Libraries used & their Licenses
-            std::cout << "KVNE : MIT License" << std::endl;
+            std::cout << "Reorite : MIT License" << std::endl;
             std::cout << "SDL2 : zlib License" << std::endl;
             std::cout << "nlohmann/json : MIT License" << std::endl;
         }

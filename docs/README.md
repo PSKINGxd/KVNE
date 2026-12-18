@@ -1,9 +1,9 @@
-# KVNE Documentation
+# Reorite Documentation
 
-**KiiZExd Visual Novel Engine (KVNE)**  
+**Reorite Engine**  
 A code-first Visual Novel Engine project written in C++ and SDL2.
 
-> **Development Status:** KVNE is currently under development. This documentation covers the API currently implemented in the repository.
+> **Development Status:** Reorite is currently under development. This documentation covers the API currently implemented in the repository.
 
 ## Contents
 
@@ -22,15 +22,15 @@ A code-first Visual Novel Engine project written in C++ and SDL2.
 
 ## 1. Overview
 
-KVNE is a code-first Visual Novel Engine project inspired by Ren'Py, written in C++ using SDL2.
+Reorite is a code-first Visual Novel Engine project inspired by Ren'Py, written in C++ using SDL2.
 
 Main header:
 
 ```cpp
-#include "KVNE_renderer.h"
+#include "Reorite.h"
 ```
 
-All current APIs are available inside the `KVNE` namespace.
+All current APIs are available inside the `Reorite` namespace.
 
 ## 2. Requirements
 
@@ -42,7 +42,7 @@ All current APIs are available inside the `KVNE` namespace.
 Example compilation command:
 
 ```bash
-g++ main.cpp -o KVNE.exe -std=c++17 -lmingw32 -lSDL2
+g++ main.cpp -o Reorite.exe -std=c++17 -lmingw32 -lSDL2
 ```
 
 Adjust this command according to your SDL2 installation.
@@ -50,8 +50,8 @@ Adjust this command according to your SDL2 installation.
 ## 3. Project Structure
 
 ```text
-KVNE/
-├── KVNE_renderer.h
+Reorite/
+├── Reorite.h
 ├── main.cpp
 ├── src/
 │   ├── helper.hpp
@@ -66,36 +66,36 @@ KVNE/
 ## 4. Basic Setup
 
 ```cpp
-#include "KVNE_renderer.h"
+#include "Reorite.h"
 
 int main(){
 
-    KVNE::Window::name = "My Project";
-    KVNE::Window::width = 800;
-    KVNE::Window::height = 600;
+    Reorite::Window::name = "My Project";
+    Reorite::Window::width = 800;
+    Reorite::Window::height = 600;
 
-    KVNE::System::Vsync = true;
-    KVNE::System::GPU = true;
+    Reorite::System::Vsync = true;
+    Reorite::System::GPU = true;
 
-    if(!KVNE::Start::Init()){
+    if(!Reorite::Start::Init()){
         return -1;
     }
 
-    while(KVNE::Running()){
-        KVNE::Update();
+    while(Reorite::Running()){
+        Reorite::Update();
 
-        KVNE::Draw::Rectangle(100, 100, 200, 100);
+        Reorite::Draw::Rectangle(100, 100, 200, 100);
 
-        KVNE::Render();
+        Reorite::Render();
     }
 
-    KVNE::cleanup();
+    Reorite::cleanup();
 }
 ```
 
 ## 5. Initialization Order
 
-**IMPORTANT:** Configure `KVNE::Window::*` and `KVNE::System::*` before calling `KVNE::Init()`.
+**IMPORTANT:** Configure `Reorite::Window::*` and `Reorite::System::*` before calling `Reorite::Init()`.
 
 These settings are read during initialization.
 
@@ -105,9 +105,9 @@ Recommended order:
 
 1. Configure window settings.
 2. Configure system settings.
-3. Call `KVNE::Start::Init()`.
+3. Call `Reorite::Start::Init()`.
 4. Start the application loop.
-5. Call `KVNE::cleanup()` after the loop.
+5. Call `Reorite::cleanup()` after the loop.
 
 ## 6. Window Configuration
 
@@ -122,12 +122,12 @@ Available settings:
 Example:
 
 ```cpp
-KVNE::Window::name = "My Game";
-KVNE::Window::width = 1280;
-KVNE::Window::height = 720;
+Reorite::Window::name = "My Game";
+Reorite::Window::width = 1280;
+Reorite::Window::height = 720;
 ```
 
-Configure these before `KVNE::Start::Init()`.
+Configure these before `Reorite::Start::Init()`.
 
 ## 7. System Configuration
 
@@ -141,15 +141,15 @@ Available settings:
 Example:
 
 ```cpp
-KVNE::System::Vsync = true;
-KVNE::System::GPU = true;
+Reorite::System::Vsync = true;
+Reorite::System::GPU = true;
 ```
 
 These values are used during renderer creation. Hardware acceleration availability depends on the system and SDL2 backend.
 
 ## 8. Background Color
 
-`KVNE::Color` controls the background color used by `KVNE::Update()`.
+`Reorite::Color` controls the background color used by `Reorite::Update()`.
 
 | Variable | Default |
 |---|---:|
@@ -163,25 +163,25 @@ Each channel accepts values from 0 to 255.
 Example:
 
 ```cpp
-KVNE::Color::colorR = 30;
-KVNE::Color::colorG = 30;
-KVNE::Color::colorB = 45;
-KVNE::Color::Alpha = 255;
+Reorite::Color::colorR = 30;
+Reorite::Color::colorG = 30;
+Reorite::Color::colorB = 45;
+Reorite::Color::Alpha = 255;
 ```
 
 ## 9. Drawing API
 
-KVNE provides basic 2D drawing functions through:
+Reorite provides basic 2D drawing functions through:
 
 ```cpp
-KVNE::Draw
+Reorite::Draw
 ```
 
-All drawing functions should be called between `KVNE::Update()` and `KVNE::Render()`.
+All drawing functions should be called between `Reorite::Update()` and `Reorite::Render()`.
 
 ### 9.1 Drawing Color
 
-The current drawing functions use `KVNE::MainRectColor` as their shared drawing color.
+The current drawing functions use `Reorite::MainRectColor` as their shared drawing color.
 
 | Variable | Default |
 |---|---:|
@@ -193,10 +193,10 @@ The current drawing functions use `KVNE::MainRectColor` as their shared drawing 
 Example:
 
 ```cpp
-KVNE::MainRectColor::colorR = 255;
-KVNE::MainRectColor::colorG = 100;
-KVNE::MainRectColor::colorB = 50;
-KVNE::MainRectColor::Alpha = 255;
+Reorite::MainRectColor::colorR = 255;
+Reorite::MainRectColor::colorG = 100;
+Reorite::MainRectColor::colorB = 50;
+Reorite::MainRectColor::Alpha = 255;
 ```
 
 Color channels are clamped to the range 0–255 when applied.
@@ -210,13 +210,13 @@ Draws a single pixel at the specified coordinates.
 Syntax:
 
 ```cpp
-KVNE::Draw::Point(x, y);
+Reorite::Draw::Point(x, y);
 ```
 
 Example:
 
 ```cpp
-KVNE::Draw::Point(100, 100);
+Reorite::Draw::Point(100, 100);
 ```
 
 ### 9.3 Line
@@ -226,13 +226,13 @@ Draws a line between two points.
 Syntax:
 
 ```cpp
-KVNE::Draw::Line(x1, y1, x2, y2);
+Reorite::Draw::Line(x1, y1, x2, y2);
 ```
 
 Example:
 
 ```cpp
-KVNE::Draw::Line(100, 100, 300, 200);
+Reorite::Draw::Line(100, 100, 300, 200);
 ```
 
 ### 9.4 Horizontal Line
@@ -242,13 +242,13 @@ Draws a horizontal line.
 Syntax:
 
 ```cpp
-KVNE::Draw::HorizontalLine(x, y, width);
+Reorite::Draw::HorizontalLine(x, y, width);
 ```
 
 Example:
 
 ```cpp
-KVNE::Draw::HorizontalLine(100, 200, 300);
+Reorite::Draw::HorizontalLine(100, 200, 300);
 ```
 
 ### 9.5 Vertical Line
@@ -258,13 +258,13 @@ Draws a vertical line.
 Syntax:
 
 ```cpp
-KVNE::Draw::VerticalLine(x, y, height);
+Reorite::Draw::VerticalLine(x, y, height);
 ```
 
 Example:
 
 ```cpp
-KVNE::Draw::VerticalLine(200, 100, 300);
+Reorite::Draw::VerticalLine(200, 100, 300);
 ```
 
 ### 9.6 Filled Rectangle
@@ -274,13 +274,13 @@ Draws a filled rectangle.
 Syntax:
 
 ```cpp
-KVNE::Draw::Rectangle(x, y, width, height);
+Reorite::Draw::Rectangle(x, y, width, height);
 ```
 
 Example:
 
 ```cpp
-KVNE::Draw::Rectangle(100, 100, 200, 120);
+Reorite::Draw::Rectangle(100, 100, 200, 120);
 ```
 
 ### 9.7 Rectangle Outline
@@ -290,13 +290,13 @@ Draws only the boundary of a rectangle.
 Syntax:
 
 ```cpp
-KVNE::Draw::RectangleBound(x, y, width, height);
+Reorite::Draw::RectangleBound(x, y, width, height);
 ```
 
 Example:
 
 ```cpp
-KVNE::Draw::RectangleBound(350, 100, 200, 120);
+Reorite::Draw::RectangleBound(350, 100, 200, 120);
 ```
 
 ### 9.8 Circle
@@ -306,13 +306,13 @@ Draws the outline of a circle using its center coordinates and radius.
 Syntax:
 
 ```cpp
-KVNE::Draw::Circle(x, y, radius);
+Reorite::Draw::Circle(x, y, radius);
 ```
 
 Example:
 
 ```cpp
-KVNE::Draw::Circle(400, 300, 60);
+Reorite::Draw::Circle(400, 300, 60);
 ```
 
 ### 9.9 Filled Circle
@@ -322,13 +322,13 @@ Draws a filled circle.
 Syntax:
 
 ```cpp
-KVNE::Draw::FilledCircle(x, y, radius);
+Reorite::Draw::FilledCircle(x, y, radius);
 ```
 
 Example:
 
 ```cpp
-KVNE::Draw::FilledCircle(550, 300, 60);
+Reorite::Draw::FilledCircle(550, 300, 60);
 ```
 
 ### 9.10 Drawing API Reference
@@ -348,80 +348,80 @@ KVNE::Draw::FilledCircle(550, 300, 60);
 
 ## 10. Application Loop
 
-KVNE provides the following application functions:
+Reorite provides the following application functions:
 
 | Function | Description |
 |---|---|
-| `KVNE::Init()` | Initializes SDL and creates the window and renderer |
-| `KVNE::Running()` | Processes events and checks whether the application should continue |
-| `KVNE::Update()` | Clears the current frame using the configured background color |
-| `KVNE::Render()` | Presents the rendered frame |
-| `KVNE::cleanup()` | Releases SDL resources |
+| `Reorite::Init()` | Initializes SDL and creates the window and renderer |
+| `Reorite::Running()` | Processes events and checks whether the application should continue |
+| `Reorite::Update()` | Clears the current frame using the configured background color |
+| `Reorite::Render()` | Presents the rendered frame |
+| `Reorite::cleanup()` | Releases SDL resources |
 
 Recommended frame structure:
 
 ```cpp
-while(KVNE::Running()){
-    KVNE::Update();
+while(Reorite::Running()){
+    Reorite::Update();
 
     // Drawing commands go here
 
-    KVNE::Render();
+    Reorite::Render();
 }
 ```
 
-Call `KVNE::cleanup()` after the loop.
+Call `Reorite::cleanup()` after the loop.
 
 ### Complete Drawing Example
 
 ```cpp
-#include "KVNE_renderer.h"
+#include "Reorite.h"
 
 int main(){
 
-    KVNE::Window::name = "KVNE Drawing Test";
-    KVNE::Window::width = 800;
-    KVNE::Window::height = 600;
+    Reorite::Window::name = "Reorite Drawing Test";
+    Reorite::Window::width = 800;
+    Reorite::Window::height = 600;
 
-    if(!KVNE::Start::Init()){
+    if(!Reorite::Start::Init()){
         return -1;
     }
 
     // Drawing Color
-    KVNE::MainRectColor::colorR = 255;
-    KVNE::MainRectColor::colorG = 100;
-    KVNE::MainRectColor::colorB = 50;
+    Reorite::MainRectColor::colorR = 255;
+    Reorite::MainRectColor::colorG = 100;
+    Reorite::MainRectColor::colorB = 50;
 
-    while(KVNE::Running()){
-        KVNE::Update();
+    while(Reorite::Running()){
+        Reorite::Update();
 
-        KVNE::Draw::Point(50, 50);
-        KVNE::Draw::Line(100, 100, 300, 200);
+        Reorite::Draw::Point(50, 50);
+        Reorite::Draw::Line(100, 100, 300, 200);
 
-        KVNE::Draw::HorizontalLine(100, 250, 200);
-        KVNE::Draw::VerticalLine(350, 100, 150);
+        Reorite::Draw::HorizontalLine(100, 250, 200);
+        Reorite::Draw::VerticalLine(350, 100, 150);
 
-        KVNE::Draw::Rectangle(10, 100, 40, 60);
-        KVNE::Draw::RectangleBound(100, 200, 50, 50);
+        Reorite::Draw::Rectangle(10, 100, 40, 60);
+        Reorite::Draw::RectangleBound(100, 200, 50, 50);
 
-        KVNE::Draw::Circle(450, 200, 50);
-        KVNE::Draw::FilledCircle(600, 200, 50);
+        Reorite::Draw::Circle(450, 200, 50);
+        Reorite::Draw::FilledCircle(600, 200, 50);
 
-        KVNE::Render();
+        Reorite::Render();
     }
 
-    KVNE::cleanup();
+    Reorite::cleanup();
 }
 ```
 
 ## 11. About and License
 
-KVNE provides the following information functions:
+Reorite provides the following information functions:
 
 ```cpp
-KVNE::About::Engine();
-KVNE::About::License();
-KVNE::About::LibrariesUsed();
+Reorite::About::Engine();
+Reorite::About::License();
+Reorite::About::LibrariesUsed();
 ```
 
 The project uses the MIT License. SDL2 is listed with its zlib license.
@@ -430,7 +430,7 @@ Refer to the repository's `LICENSE` file and SDL2's license notice for the compl
 
 ## 12. Current Limitations
 
-KVNE is still under development.
+Reorite is still under development.
 
 - Current helper code uses Windows API.
 - Drawing functions currently share one global drawing color.
@@ -441,5 +441,5 @@ KVNE is still under development.
 
 ---
 
-**KiiZExd Visual Novel Engine (KVNE)**  
+**Reorite Engine**  
 *Developed by PSKiNGxd*

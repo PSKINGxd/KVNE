@@ -4,13 +4,13 @@
 #include <cmath>
 #include "src/helper.hpp"
 
-namespace KVNE{
+namespace Reorite{
     class Draw{
     private:
         static void ApplyColor(){
             if(!renderer) return;
 
-            SDL_SetRenderDrawColor(renderer, SDL_clamp(KVNE::MainRectColor::colorR, 0, 255), SDL_clamp(KVNE::MainRectColor::colorG, 0, 255), SDL_clamp(KVNE::MainRectColor::colorB, 0, 255), SDL_clamp(KVNE::MainRectColor::Alpha, 0, 255));
+            SDL_SetRenderDrawColor(renderer, SDL_clamp(Reorite::MainRectColor::colorR, 0, 255), SDL_clamp(Reorite::MainRectColor::colorG, 0, 255), SDL_clamp(Reorite::MainRectColor::colorB, 0, 255), SDL_clamp(Reorite::MainRectColor::Alpha, 0, 255));
         }
 
     public:

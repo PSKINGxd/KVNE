@@ -7,25 +7,25 @@
 
 #include "src/helper.hpp"
 
-class KVNEinit{
+class ReoriteInit{
 protected:
     static bool Initializer(){
         //Variables
         std::string Er;
         std::error_code mkDir;
         std::error_code delDir;
-        std::filesystem::path temp = "KVNEstartupInitializer";
+        std::filesystem::path temp = "ReoriteStartupInitializer";
         
         std::filesystem::create_directories(temp, mkDir);
         if(mkDir){
             Er = mkDir.message();
-            KVNE::msgBoxA(Er.c_str());
+            Reorite::msgBoxA(Er.c_str());
             return false;
         }
 
-        std::ofstream tempfile(temp / "KVNETEMP.kvne");
+        std::ofstream tempfile(temp / "ReoriteTEMP.txt");
         if(!tempfile){
-            KVNE::msgBoxA("Cannot Create any Files");
+            Reorite::msgBoxA("Cannot Create any Files");
             return false;
         }
         tempfile << "PS";
@@ -33,7 +33,7 @@ protected:
         std::filesystem::remove_all(temp, delDir);
         if(delDir){
             Er = delDir.message();
-            KVNE::msgBoxA(Er.c_str());
+            Reorite::msgBoxA(Er.c_str());
             return false;
         }
 
