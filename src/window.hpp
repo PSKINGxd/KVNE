@@ -24,11 +24,14 @@ namespace KVNE{
 namespace KVNE{
     class Start : private KVNEinit{
     public:
-        static bool Init(){
+        static bool Init(bool saveConfig = true, bool loadConfig = false){
             if(!KVNEinit::Initializer()){
                 KVNE::msgBoxA("Initialization Process Failed");
                 return KVNEinit::Initializer();
             }
+
+            if(saveConfig) KVNEsystem::Save();
+            if(loadConfig) KVNEsystem::Load();
 
             if(SDL_Init(SDL_INIT_VIDEO) != 0){
                 KVNE::msgBoxA("SDL Init Failed");
