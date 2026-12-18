@@ -21,23 +21,25 @@ namespace KVNE{
 }
 
 namespace KVNE{
-    static void Init(){
+    static bool Init(){
         if(SDL_Init(SDL_INIT_VIDEO) != 0){
             KVNE::msgBoxA("SDL Init Failed");
-            return;
+            return false;
         }
 
         window = SDL_CreateWindow(KVNE::Window::name.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, KVNE::Window::width, KVNE::Window::height, SDL_WINDOW_SHOWN);
         if(!window){
             KVNE::errorCleanup("Window Creation Failed");
-            return;
+            return false;
         }
 
         renderer = SDL_CreateRenderer(window, -1, (KVNE::System::GPU ? SDL_RENDERER_ACCELERATED : SDL_RENDERER_SOFTWARE) | (KVNE::System::Vsync ? SDL_RENDERER_PRESENTVSYNC : 0));
         if(!renderer){
             KVNE::errorCleanup("Renderer Failed", window);
-            return;
+            return false;
         }
+
+        return true;
     }
 
     static void cleanup(){
@@ -54,6 +56,11 @@ namespace KVNE{
     }
 
     static void Update(){
+        // Clamp Color
+        KVNE::Color::colorR = SDL_clamp(KVNE::Color::colorR, 0, 255);
+        KVNE::Color::colorG = SDL_clamp(KVNE::Color::colorG, 0, 255);
+        KVNE::Color::colorB = SDL_clamp(KVNE::Color::colorB, 0, 255);
+        KVNE::Color::Alpha  = SDL_clamp(KVNE::Color::Alpha, 0, 255);
         SDL_SetRenderDrawColor(renderer, KVNE::Color::colorR, KVNE::Color::colorG, KVNE::Color::colorB, KVNE::Color::Alpha);
         SDL_RenderClear(renderer);
     }
