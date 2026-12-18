@@ -4,9 +4,9 @@
 #include <windows.h>
 #include <string>
 
-inline const char* Cname = "KVNE"; // Char Name
-inline LPCSTR Lname = "KVNE";      // LPCSTR Name
-inline std::string Sname = "KVNE"; // String Name
+inline const char* Cname = "KVN Engine"; // Char Name
+inline LPCSTR Lname = "KVN Engine";      // LPCSTR Name
+inline std::string Sname = "KVN Engine"; // String Name
 
 inline static SDL_Window* window = nullptr;
 inline static SDL_Renderer* renderer = nullptr;
