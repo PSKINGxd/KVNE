@@ -6,12 +6,14 @@ int main(){
     KVNE::About::LibrariesUsed();
 
     KVNE::System::GPU = true;
-    KVNE::Init();
+    if(!KVNE::Init()){
+        return -1;
+    };
 
     while(KVNE::Running()){
         KVNE::Update();
 
-        KVNE::Draw::Rectangle(0, 0, 40, 60);
+        KVNE::Draw::Rectangle(10, 100, 40, 60);
         KVNE::Draw::RectangleBound(100, 200, 50, 50);
 
         KVNE::Render();
