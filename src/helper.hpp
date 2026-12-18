@@ -28,6 +28,14 @@ namespace KVNE{
         inline static int colorR = 0;
         inline static int colorG = 0;
         inline static int colorB = 0;
-        inline static int Alpha  = 0;
+        inline static int Alpha  = 255;
+    };
+
+    class MainRectColor{
+    public:
+        inline static int colorR = 0;
+        inline static int colorG = 0;
+        inline static int colorB = 0;
+        inline static int Alpha  = 255;
     };
 }
