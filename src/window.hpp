@@ -47,10 +47,8 @@ namespace KVNE{
     }
 
     static bool Running(){
-        SDL_Event e; bool quit = false;
-        while(!quit){
-            while(SDL_PollEvent(&e)) if(e.type == SDL_QUIT) quit = true;
-        }
+        SDL_Event e;
+        while(SDL_PollEvent(&e)) if(e.type == SDL_QUIT) return false;
 
         return true;
     }
