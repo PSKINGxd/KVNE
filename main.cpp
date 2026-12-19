@@ -1,16 +1,19 @@
 #include "Reorite.h"
 
 int main(){
-    Reorite::Window::name = "Reorite Engine";
-    Reorite::Window::width = 800;
-    Reorite::Window::height = 600;
-    Reorite::System::GPU = true;
-    Reorite::System::Vsync = true;
-    Reorite::Start::Init(false, true);
+    Reorite::Window::name = "Reorite Engine";   //}
+    Reorite::Window::width = 800;               //}
+    Reorite::Window::height = 600;              //}  System
+    Reorite::System::GPU = true;                //}  Config
+    Reorite::System::Vsync = true;              //}
+    Reorite::Start::Init(false, true);          //}
 
-    Reorite::MainRectColor::colorR = 255;
-    Reorite::MainRectColor::colorG = 100;
-    Reorite::MainRectColor::colorB = 50;
+    Reorite::Image::Texture image;
+    image.Load("docs/reorite-engine-logo.png"); // Maintain only PNG Will Work
+
+    Reorite::MainRectColor::colorR = 255;   //}
+    Reorite::MainRectColor::colorG = 100;   //} Rectangle Main Color
+    Reorite::MainRectColor::colorB = 50;    //}
 
     while(Reorite::Running()){
         Reorite::Update();
@@ -27,9 +30,13 @@ int main(){
         Reorite::Draw::Circle(450, 200, 50);
         Reorite::Draw::FilledCircle(600, 200, 50);
 
+        image.Draw(500, 100); // x, y location
+        // image.Draw(500, 100, 800, 600) x, y, w, h dimentions
+
         Reorite::Render();
     }
 
+    image.Unload(); // Always Unload after Drawing & Quitting the Renderer
     Reorite::cleanup();
 
     return 0;
