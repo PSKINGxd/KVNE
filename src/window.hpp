@@ -18,7 +18,7 @@ namespace Reorite{
             }
 
             if(SDL_Init(SDL_INIT_VIDEO) != 0){
-                Reorite::msgBoxA("SDL Init Failed");
+                Reorite::msgBoxA("Video Initialization Failed");
                 return false;
             }
 
@@ -34,8 +34,8 @@ namespace Reorite{
                 return false;
             }
 
-            if(saveConfig) ReoriteSystem::Save();
             if(loadConfig) ReoriteSystem::Load();
+            if(saveConfig) ReoriteSystem::Save();
 
             return true;
         }
