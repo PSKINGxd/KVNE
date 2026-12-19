@@ -9,3 +9,5 @@
 
 ## Thank You
 ### **[PSKiNGxd](https://guns.lol/pskingxd)** - To Make This Idea a Real Project
+
+> ***Write your Idea in C++. Build it your way. Reorite handles the rest***(Early to Say but will true in Future🥰
