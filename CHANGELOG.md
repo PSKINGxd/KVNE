@@ -1,5 +1,9 @@
 # Reorite Engine Changelog
 
+### Version 0.1.1
+- Added Keyboard Functions/Support(BETA PHASE)
+- Added Moues Functions/Support(BETA PHASE)
+
 ### Version 0.1.0
 - Add Image Loader
 - Add External CleanUp Steps
