@@ -2,6 +2,7 @@
 
 #define SDL_MAIN_HANDLED
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
 #include <string>
 
 #include "helper.hpp"
@@ -12,13 +13,19 @@ namespace Reorite{
     class Start : private ReoriteInit{
     public:
         static bool Init(bool saveConfig = true, bool loadConfig = false){
-            if(!ReoriteInit::Initializer()){
+            bool REOINIT = ReoriteInit::Initializer();
+            if(!REOINIT){
                 Reorite::msgBoxA("Initialization Process Failed");
-                return ReoriteInit::Initializer();
+                return REOINIT;
             }
 
             if(SDL_Init(SDL_INIT_VIDEO) != 0){
                 Reorite::msgBoxA("Video Initialization Failed");
+                return false;
+            }
+
+            if((IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG) == 0){
+                Reorite::msgBoxA(IMG_GetError());
                 return false;
             }
 
@@ -44,6 +51,8 @@ namespace Reorite{
     static void cleanup(){
         SDL_DestroyRenderer(renderer);
         SDL_DestroyWindow(window);
+        renderer =nullptr;
+        window = nullptr;
         SDL_Quit();
     }
 
