@@ -4,10 +4,11 @@
 ## Main Programming Language
 - Currently `C++` is considered as a Main Language because this renderer is API Based
 
-### Developement Version
+## Developement Version
 * Reorite 0.0.7 - Early Startup Reorite Engine
 
-### Team
+## Team
 - Solo Developer working in this Engine writing a Visual Novel Engine in C++ But with it's own Mind
 
+## Thank You
 ### **[PSKiNGxd](https://guns.lol/pskingxd)**
