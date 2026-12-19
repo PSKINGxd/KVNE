@@ -16,8 +16,12 @@ namespace Reorite{
             int& width = Reorite::Window::width;
             int& height= Reorite::Window::height;
         public:
-            void Load(const char* file){
-                image = IMG_Load(file);
+            void Load(const char* path){ 
+                /* 
+                Load Image from the Given Path. 
+                Should not be Loaded Twice either Memory Leak Can Happen 
+                */
+                image = IMG_Load(path);
                 if(!image){
                     Reorite::msgBoxA(IMG_GetError());
                     return;
@@ -30,7 +34,7 @@ namespace Reorite{
                 }
             }
 
-            void Draw(int x, int y){
+            void Draw(int x, int y){ /* Draw Image. ONLY DO IT WHEN IMAGE IS LOADED!!*/
                 if(!tex || !renderer) return;
 
                 SDL_Rect destination = {x, y, width, height};
@@ -38,7 +42,7 @@ namespace Reorite{
                 SDL_RenderCopy(renderer, tex, nullptr, &destination);
             }
 
-            void Draw(int x, int y, int w, int h){
+            void Draw(int x, int y, int w, int h){ /* Draw Image. ONLY DO IT WHEN IMAGE IS LOADED!!*/
                 if(!tex || !renderer) return;
 
                 SDL_Rect destination = {x, y, w, h};
@@ -46,7 +50,7 @@ namespace Reorite{
                 SDL_RenderCopy(renderer, tex, nullptr, &destination);
             }
 
-            void Unload(){
+            void Unload(){ /* Unload Image & Clean Memory */
                 if(tex) SDL_DestroyTexture(tex);
                 tex = nullptr;
             }

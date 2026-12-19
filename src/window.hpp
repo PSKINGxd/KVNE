@@ -9,10 +9,12 @@
 #include "lib/initializer.hpp"
 #include "lib/saveload.hpp"
 
+inline SDL_Event e;
+
 namespace Reorite{
     class Start : private ReoriteInit{
     public:
-        static bool Init(bool saveConfig = true, bool loadConfig = false){
+        static bool Init(bool saveConfig = true, bool loadConfig = false){ /* Initialize All Functions & Return True if init successes! */
             bool REOINIT = ReoriteInit::Initializer();
             if(!REOINIT){
                 Reorite::msgBoxA("Initialization Process Failed");
@@ -50,7 +52,7 @@ namespace Reorite{
         }
     };
 
-    static void cleanup(){
+    static void cleanup(){ /* Standard Cleanup, If you have Condition where Code can error or return false use `Reorite::errorCleanup()` function */
         SDL_DestroyRenderer(renderer);
         SDL_DestroyWindow(window);
         renderer =nullptr;
@@ -59,14 +61,13 @@ namespace Reorite{
         SDL_Quit();
     }
 
-    static bool Running(){
-        SDL_Event e;
+    static bool Running(){ // Main Running Loop
         while(SDL_PollEvent(&e)) if(e.type == SDL_QUIT) return false;
 
         return true;
     }
 
-    static void Update(){
+    static void Update(){ // Update Window(SHOULD BE IN RENDERING LOOP!)
         // Clamp Color
         Reorite::Color::colorR = SDL_clamp(Reorite::Color::colorR, 0, 255);
         Reorite::Color::colorG = SDL_clamp(Reorite::Color::colorG, 0, 255);
@@ -75,7 +76,7 @@ namespace Reorite{
         SDL_SetRenderDrawColor(renderer, Reorite::Color::colorR, Reorite::Color::colorG, Reorite::Color::colorB, Reorite::Color::Alpha);
         SDL_RenderClear(renderer);
     }
-    static void Render(){
+    static void Render(){ /* Render Window(SHOULD BE IN RENDERING LOOP!) */
         SDL_RenderPresent(renderer);
     }
 }

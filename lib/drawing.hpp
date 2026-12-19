@@ -6,7 +6,7 @@
 #include "src/helper.hpp"
 
 namespace Reorite{
-    class Draw{
+    class Draw{ /* List of Drawing Tools for Renderer */
     private:
         static void ApplyColor(){
             if(!renderer) return;
