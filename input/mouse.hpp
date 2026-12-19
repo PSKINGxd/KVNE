@@ -14,7 +14,7 @@ namespace Reorite{
                     Reorite::Color::colorR = 255;
                     Reorite::Color::colorG = 0;
                     Reorite::Color::colorB = 0;
-                    Reorite::System::Vsync = false;
+                    Reorite::System::Vsync = !Reorite::System::Vsync;
                     SDL_RenderSetVSync(renderer, Reorite::System::Vsync);
                     SDL_Log("Mouse Left Clicked");
                 }
@@ -22,11 +22,15 @@ namespace Reorite{
                     Reorite::Color::colorR = 0;
                     Reorite::Color::colorG = 255;
                     Reorite::Color::colorB = 0;
-                    Reorite::System::Vsync = true;
+                    Reorite::System::Vsync = !Reorite::System::Vsync;
                     SDL_RenderSetVSync(renderer, Reorite::System::Vsync);
                     SDL_Log("Mouse Right Clicked");
                 }
             }
+        }
+
+        static void GetMousePosition(int& mouseX, int& mouseY){
+            SDL_GetMouseState(&mouseX, &mouseY);
         }
     };
 }

@@ -21,6 +21,9 @@ int main(){
     while(Reorite::Running()){
         Reorite::Update();
 
+        Reorite::Mouse::FuncExampleKeys();
+        Reorite::Keyboard::FuncExampleKeys();
+
         Reorite::Draw::Point(50, 50);
         Reorite::Draw::Line(100, 100, 300, 200);
 

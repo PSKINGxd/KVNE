@@ -7,6 +7,10 @@
 #include <SDL2/SDL.h>
 #include <iostream>
 
+// Input Files
+#include "input/mouse.hpp"
+#include "input/keyboard.hpp"
+
 // Library Files
 #include "lib/drawing.hpp"
 #include "lib/initializer.hpp"
