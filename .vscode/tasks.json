@@ -15,7 +15,8 @@
                 "-o",
                 "${fileDirname}\\${fileBasenameNoExtension}.exe",
                 "-lmingw32",
-                "-lSDL2"
+                "-lSDL2",
+                "-lSDL2_image"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
