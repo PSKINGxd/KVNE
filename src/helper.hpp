@@ -22,6 +22,9 @@ namespace Reorite{
         msgBoxA(msg);
         if(renderer) SDL_DestroyRenderer(renderer);
         if(window) SDL_DestroyWindow(window);
+
+        renderer = nullptr;
+        window = nullptr;
         if(termination) SDL_Quit();
     }
 
