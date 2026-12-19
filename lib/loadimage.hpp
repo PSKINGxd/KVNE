@@ -16,8 +16,8 @@ namespace Reorite{
             int& width = Reorite::Window::width;
             int& height= Reorite::Window::height;
         public:
-            void Load(std::string& file){
-                image = IMG_Load(file.c_str());
+            void Load(const char* file){
+                image = IMG_Load(file);
                 if(!image){
                     Reorite::msgBoxA(IMG_GetError());
                     return;
