@@ -25,7 +25,10 @@ namespace Reorite{
 
         renderer = nullptr;
         window = nullptr;
-        if(termination) SDL_Quit();
+        if(termination){ 
+            IMG_Quit();
+            SDL_Quit();
+        };
     }
 
     class Color{

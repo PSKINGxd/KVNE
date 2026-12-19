@@ -26,6 +26,8 @@ namespace Reorite{
 
             if((IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG) == 0){
                 Reorite::msgBoxA(IMG_GetError());
+                IMG_Quit();
+                SDL_Quit();
                 return false;
             }
 
@@ -53,6 +55,7 @@ namespace Reorite{
         SDL_DestroyWindow(window);
         renderer =nullptr;
         window = nullptr;
+        IMG_Quit();
         SDL_Quit();
     }
 

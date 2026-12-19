@@ -6,7 +6,10 @@ int main(){
     Reorite::Window::height = 600;              //}  System
     Reorite::System::GPU = true;                //}  Config
     Reorite::System::Vsync = true;              //}
-    Reorite::Start::Init(false, true);          //}
+    if(!Reorite::Start::Init(false, true)){
+        std::cerr << "Init Failed" << std::endl;
+        return -1;
+    }
 
     Reorite::Image::Texture image;
     image.Load("docs/reorite-engine-logo.png"); // Maintain only PNG Will Work
