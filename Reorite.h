@@ -20,15 +20,15 @@ namespace Reorite{
     class About{
     public:
         static void Engine(){ // About Engine
-            std::cout << "========= Reorite Engine =========" << std::endl;
-            std::cout << "- Code First Visual Novel Engine inspired" << std::endl;
+            std::cout << "\n========= Reorite Engine =========\n" << std::endl;
+            std::cout << "\n- Code First Visual Novel Engine inspired" << std::endl;
             std::cout << "  from Ren'Py but written in C++ & SDL2" << std::endl;
-            std::cout << "- Open Source with MIT Licensed" << std::endl;
-            std::cout << "- Engine is using Other Libraries," << std::endl;
-            std::cout << "  See them with 'Reorite::About::LibrariesUsed()'" << std::endl;
+            std::cout << "\n- Open Source with MIT Licensed" << std::endl;
+            std::cout << "\n- Engine is using Other Libraries," << std::endl;
+            std::cout << "  See them with 'Reorite::About::LibrariesUsed()'\n" << std::endl;
         }
         static void License(){ // License that Engine is using
-            std::cout << "MIT License"                                                                      << std::endl;
+            std::cout << "\n\n\nMIT License"                                                                << std::endl;
             std::cout << "\n";
             std::cout << "Copyright (c) 2026 PRIYANSHU"                                                     << std::endl;
             std::cout << "\n";
@@ -48,13 +48,15 @@ namespace Reorite{
             std::cout << "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"           << std::endl;
             std::cout << "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,"    << std::endl;
             std::cout << "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE"    << std::endl;
-            std::cout << "SOFTWARE."                                                                        << std::endl;
+            std::cout << "SOFTWARE.\n\n\n"                                                                  << std::endl;
         }
 
         static void LibrariesUsed(){ // Show Libraries used & their Licenses
+            std::cout << "\n" << std::endl;
             std::cout << "Reorite : MIT License" << std::endl;
             std::cout << "SDL2 : zlib License" << std::endl;
             std::cout << "nlohmann/json : MIT License" << std::endl;
+            std::cout << "\n" << std::endl;
         }
     };
 }
