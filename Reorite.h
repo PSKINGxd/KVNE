@@ -60,6 +60,7 @@ namespace Reorite{
             std::cout << "\n" << std::endl;
             std::cout << "Reorite : MIT License" << std::endl;
             std::cout << "SDL2 : zlib License" << std::endl;
+            std::cout << "SDL_image : zlib License" << std::endl;
             std::cout << "nlohmann/json : MIT License" << std::endl;
             std::cout << "\n" << std::endl;
         }
