@@ -1,0 +1,32 @@
+#pragma once
+
+#include <SDL2/SDL.h>
+
+#include "src/helper.hpp"
+#include "src/window.hpp"
+
+namespace Reorite{
+    class Mouse{ /* List of Mouse Functions. Cant be editted at 'input/mouse.hpp` */
+    public:
+        static void FuncExampleKeys(){
+            if(e.type == SDL_MOUSEBUTTONDOWN){
+                if(e.type == SDL_BUTTON_LEFT){
+                    Reorite::Color::colorR = 255;
+                    Reorite::Color::colorG = 0;
+                    Reorite::Color::colorB = 0;
+                    Reorite::System::Vsync = false;
+                    SDL_RenderSetVSync(renderer, Reorite::System::Vsync);
+                    SDL_Log("Mouse Left Clicked");
+                }
+                if(e.type == SDL_BUTTON_RIGHT){
+                    Reorite::Color::colorR = 0;
+                    Reorite::Color::colorG = 255;
+                    Reorite::Color::colorB = 0;
+                    Reorite::System::Vsync = true;
+                    SDL_RenderSetVSync(renderer, Reorite::System::Vsync);
+                    SDL_Log("Mouse Right Clicked");
+                }
+            }
+        }
+    };
+}
